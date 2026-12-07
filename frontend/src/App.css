@@ -1,4 +1,5 @@
 
+/* GENERAL */
 * {
   margin: 0;
   padding: 0;
@@ -7,10 +8,11 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #101827;
+  background: #0b0b0b url("/chat-bg.webp") center center / cover fixed;
   color: white;
 }
 
+/* LOGIN PAGE */
 .login {
   height: 100vh;
   display: flex;
@@ -19,7 +21,7 @@ body {
 }
 
 .login-box {
-  background: #1e293b;
+  background: #171717;
   padding: 35px;
   width: 350px;
   border-radius: 12px;
@@ -30,7 +32,7 @@ body {
 
 .login-box h1 {
   text-align: center;
-  color: #38bdf8;
+  color: #00a884;
 }
 
 input {
@@ -40,28 +42,37 @@ input {
   border-radius: 7px;
 }
 
-button {
+.login-box button,
+.message-input > button {
   padding: 12px;
-  background: #0284c7;
+  background: #00a884;
   color: white;
   border: none;
   border-radius: 7px;
   cursor: pointer;
 }
 
+/* MAIN CHAT LAYOUT */
 .chat-app {
   display: flex;
+  width: 100%;
   height: 100vh;
+  overflow: hidden;
 }
 
+/* LEFT SIDEBAR */
 .sidebar {
-  width: 280px;
-  background: #1e293b;
+  flex: 0 0 27%;
+  max-width: 350px;
+  min-width: 250px;
+  background: rgba(18, 18, 18, 0.97);
   padding: 20px;
+  border-right: 1px solid #333;
+  overflow-y: auto;
 }
 
 .sidebar h2 {
-  color: #38bdf8;
+  color: white;
   margin-bottom: 25px;
 }
 
@@ -76,12 +87,17 @@ button {
   overflow-wrap: anywhere;
 }
 
+.profile:hover {
+  background: #252525;
+}
+
 .profile.active {
   background: #334155;
 }
 
 .avatar {
-  background: #0284c7;
+  background: #00a884;
+  color: white;
   width: 38px;
   height: 38px;
   min-width: 38px;
@@ -91,30 +107,37 @@ button {
   font-weight: bold;
 }
 
+/* RIGHT CHAT WINDOW */
 .chat-panel {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  min-width: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.25) url("/chat-bg.webp") center center / cover;
 }
 
+/* CHAT HEADER */
 .chat-panel header {
-  padding: 15px;
-  border-bottom: 1px solid #334155;
+  padding: 20px;
+  text-align: center;
+  background: rgba(32, 44, 51, 0.95);
+  border-bottom: 1px solid #333;
   font-weight: bold;
   overflow-wrap: anywhere;
 }
 
+/* MESSAGES AREA */
 .messages {
   flex: 1;
-  padding: 20px 0;
+  padding: 20px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
 }
 
+/* MESSAGE BUBBLES */
 .message {
   max-width: 70%;
   padding: 12px;
@@ -125,50 +148,43 @@ button {
   overflow-wrap: anywhere;
 }
 
+/* SENT MESSAGE */
+.message.sent {
+  background: #005c4b;
+  color: white;
+  align-self: flex-end;
+  border-radius: 10px 0 10px 10px;
+}
+
+/* RECEIVED MESSAGE */
+.message.received {
+  background: #202c33;
+  color: white;
+  align-self: flex-start;
+  border-radius: 0 10px 10px 10px;
+}
+
+/* MESSAGE TIME */
 .message small {
   display: block;
   margin-top: 7px;
-  opacity: 0.7;
+  opacity: 0.75;
   font-size: 11px;
-}
-
-.sent {
-  background: #075985;
-  align-self: flex-end;
-}
-
-.received {
-  background: #334155;
-  align-self: flex-start;
-}
-
-.message-input {
-  display: flex;
-  gap: 10px;
-  padding-top: 15px;
-}
-
-.message-input input {
-  flex: 1;
-}
-
-.message-input button {
-  width: 85px;
 }
 
 .message-time {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 8px;
 }
 
+/* SENT / DELIVERED / READ STATUS */
 .status-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  margin-left: 10px !important;
   flex-shrink: 0;
 }
 
@@ -182,4 +198,127 @@ button {
 
 .status-dot.read {
   background-color: #3b82f6;
+}
+
+/* MESSAGE INPUT */
+.message-input {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(32, 44, 51, 0.97);
+}
+
+.message-input input {
+  flex: 1;
+  background: #2a3942;
+  color: white;
+}
+
+.message-input button {
+  width: 85px;
+  background: #00a884;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 650px) {
+  .sidebar {
+    flex: 0 0 110px;
+    min-width: 110px;
+    padding: 10px;
+  }
+
+  .profile {
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+    padding: 10px 4px;
+  }
+
+  .sidebar h2 {
+    font-size: 16px;
+  }
+
+  .chat-panel header {
+    padding: 15px;
+  }
+
+  .messages {
+    padding: 12px;
+  }
+
+  .message {
+    max-width: 85%;
+  }
+}
+
+
+.message-input {
+  position: relative;
+}
+
+.emoji-button {
+  width: 45px;
+  font-size: 22px;
+}
+
+.emoji-picker {
+  position: absolute;
+  bottom: 65px;
+  left: 10px;
+  z-index: 1000;
+}
+
+@media (max-width: 650px) {
+  .emoji-picker {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 75px;
+    z-index: 1000;
+  }
+
+  .emailchat-emoji-picker {
+    width: 100% !important;
+    max-width: 100%;
+    height: min(420px, 60vh) !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.emailchat-emoji-picker {
+  --epr-bg-color: transparent;
+  --epr-category-label-bg-color: transparent;
+  --epr-picker-border-color: transparent;
+  --epr-text-color: white;
+  --epr-search-input-bg-color: rgba(0, 0, 0, 0.4);
+  --epr-search-input-text-color: white;
+  --epr-search-input-placeholder-color: #ccc;
+  --epr-hover-bg-color: rgba(255, 255, 255, 0.12);
+  --epr-focus-bg-color: rgba(255, 255, 255, 0.15);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove the yellow search-clear control */
+.emailchat-emoji-picker [data-epr-part="search-clear"] {
+  display: none !important;
+}
+
+/* Keep emoji picker controls transparent */
+.emailchat-emoji-picker button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }

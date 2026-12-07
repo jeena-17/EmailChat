@@ -2,6 +2,7 @@
 import socket from "./socket";
 import "./App.css";
 import { useState, useEffect } from "react";
+import EmojiPicker from "emoji-picker-react";
 
 function App() {
   const [email1, setEmail1] = useState("");
@@ -11,67 +12,68 @@ function App() {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [myEmail, setMyEmail] = useState("");
-
-  
-const startChat = () => {
-  const first = email1.trim().toLowerCase();
-  const second = email2.trim().toLowerCase();
-
-  if (!first || !second || first === second) {
-    alert("Enter two different email addresses");
-    return;
-  }
-
-  if (!first.includes("@") || !second.includes("@")) {
-    alert("Enter valid email addresses");
-    return;
-  }
-
-  socket.emit("join-room", {
-    email1: first,
-    email2: second
-  });
-
-  socket.once("room-joined", (id) => {
-    setRoomId(id);
-    setMyEmail(first);
-    setActiveEmail(second);
-    socket.emit("load-messages", id);
-  });
-
-  socket.once("error-message", alert);
-};
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
 
 
-useEffect(() => {
-  const handleReceiveMessage = (msg) => {
-    setMessages((prev) => [...prev, msg]);
-  };
+  const startChat = () => {
+    const first = email1.trim().toLowerCase();
+    const second = email2.trim().toLowerCase();
 
-  socket.on("message-history", (history) => {
-    setMessages(history);
-  });
-
-  socket.on("receive-message", handleReceiveMessage);
-
-  return () => {
-    socket.off("receive-message", handleReceiveMessage);
-    socket.off("message-history");
-  };
-}, []);
-
-
-useEffect(() => {
-  messages.forEach((msg) => {
-    if (
-      msg.sender !== myEmail &&
-      msg.status !== "Read" &&
-      msg._id
-    ) {
-      socket.emit("mark-as-read", msg._id);
+    if (!first || !second || first === second) {
+      alert("Enter two different email addresses");
+      return;
     }
-  });
-}, [messages, myEmail]);
+
+    if (!first.includes("@") || !second.includes("@")) {
+      alert("Enter valid email addresses");
+      return;
+    }
+
+    socket.emit("join-room", {
+      email1: first,
+      email2: second
+    });
+
+    socket.once("room-joined", (id) => {
+      setRoomId(id);
+      setMyEmail(first);
+      setActiveEmail(second);
+      socket.emit("load-messages", id);
+    });
+
+    socket.once("error-message", alert);
+  };
+
+
+  useEffect(() => {
+    const handleReceiveMessage = (msg) => {
+      setMessages((prev) => [...prev, msg]);
+    };
+
+    socket.on("message-history", (history) => {
+      setMessages(history);
+    });
+
+    socket.on("receive-message", handleReceiveMessage);
+
+    return () => {
+      socket.off("receive-message", handleReceiveMessage);
+      socket.off("message-history");
+    };
+  }, []);
+
+
+  useEffect(() => {
+    messages.forEach((msg) => {
+      if (
+        msg.sender !== myEmail &&
+        msg.status !== "Read" &&
+        msg._id
+      ) {
+        socket.emit("mark-as-read", msg._id);
+      }
+    });
+  }, [messages, myEmail]);
 
   const sendMessage = () => {
     if (!message.trim() || !roomId) return;
@@ -137,23 +139,46 @@ useEffect(() => {
               key={index}>
               <p>{msg.text}</p>
               <small className="message-time">
-  <span>{msg.time}</span>
-  {msg.sender === myEmail && (
-    <span className={`status-dot ${msg.status?.toLowerCase()}`}></span>
-  )}
-</small>
+                <span>{msg.time}</span>
+                {msg.sender === myEmail && (
+                  <span className={`status-dot ${msg.status?.toLowerCase()}`}></span>
+                )}
+              </small>
             </div>
           ))}
         </div>
 
         <div className="message-input">
+
+          <button
+            className="emoji-button"
+            onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+          >
+            😊
+          </button>
+
+          {showEmojiPicker && (
+            <div className="emoji-picker">
+             <EmojiPicker
+  className="emailchat-emoji-picker"
+  onEmojiClick={(emojiData) => {
+    setMessage((prev) => prev + emojiData.emoji);
+    setShowEmojiPicker(false);
+  }}
+  theme="dark"
+/>
+            </div>
+          )}
+
           <input
             placeholder="Type a message..."
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && sendMessage()}
           />
+
           <button onClick={sendMessage}>Send</button>
+
         </div>
       </main>
     </div>
