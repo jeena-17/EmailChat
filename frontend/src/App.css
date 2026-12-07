@@ -1,0 +1,185 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+.login {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  background: #1e293b;
+  padding: 35px;
+  width: 350px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.login-box h1 {
+  text-align: center;
+  color: #38bdf8;
+}
+
+input {
+  padding: 13px;
+  border: none;
+  outline: none;
+  border-radius: 7px;
+}
+
+button {
+  padding: 12px;
+  background: #0284c7;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.chat-app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background: #1e293b;
+  padding: 20px;
+}
+
+.sidebar h2 {
+  color: #38bdf8;
+  margin-bottom: 25px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.profile.active {
+  background: #334155;
+}
+
+.avatar {
+  background: #0284c7;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.chat-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  min-width: 0;
+}
+
+.chat-panel header {
+  padding: 15px;
+  border-bottom: 1px solid #334155;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.messages {
+  flex: 1;
+  padding: 20px 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 70%;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.message p {
+  overflow-wrap: anywhere;
+}
+
+.message small {
+  display: block;
+  margin-top: 7px;
+  opacity: 0.7;
+  font-size: 11px;
+}
+
+.sent {
+  background: #075985;
+  align-self: flex-end;
+}
+
+.received {
+  background: #334155;
+  align-self: flex-start;
+}
+
+.message-input {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+}
+
+.message-input input {
+  flex: 1;
+}
+
+.message-input button {
+  width: 85px;
+}
+
+.message-time {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 10px !important;
+  flex-shrink: 0;
+}
+
+.status-dot.sent {
+  background-color: #a0a0a0;
+}
+
+.status-dot.delivered {
+  background-color: #22c55e;
+}
+
+.status-dot.read {
+  background-color: #3b82f6;
+}
